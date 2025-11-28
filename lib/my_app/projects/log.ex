@@ -25,6 +25,11 @@ defmodule MyApp.Projects.Log do
   end
 
   policies do
+    policy actor_absent() do
+      forbid_if always()
+      access_type :strict
+    end
+
     policy action_type([:read]) do
       authorize_if relates_to_actor_via([:project, :users])
     end
