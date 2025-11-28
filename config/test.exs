@@ -1,4 +1,10 @@
 import Config
+config :my_app, token_signing_secret: "CnT+gn/6IXqaXbupwJrZV0Ct+j2dgaH7"
+config :bcrypt_elixir, log_rounds: 1
+config :ash, policies: [show_policy_breakdowns?: true], disable_async?: true
+config :ash, :policies, log_policy_breakdowns: :debug
+config :ash, :policies, log_successful_policy_breakdowns: :debug
+config :ash, :policies, show_policy_breakdowns?: true
 
 # Configure your database
 #
@@ -27,7 +33,7 @@ config :my_app, MyApp.Mailer, adapter: Swoosh.Adapters.Test
 config :swoosh, :api_client, false
 
 # Print only warnings and errors during test
-config :logger, level: :warning
+config :logger, level: :debug
 
 # Initialize plugs at runtime for faster test compilation
 config :phoenix, :plug_init_mode, :runtime

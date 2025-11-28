@@ -1,4 +1,5 @@
 import Config
+config :ash, policies: [show_policy_breakdowns?: true]
 
 # Configure your database
 config :my_app, MyApp.Repo,
@@ -68,7 +69,7 @@ config :my_app, MyAppWeb.Endpoint,
   ]
 
 # Enable dev routes for dashboard and mailbox
-config :my_app, dev_routes: true
+config :my_app, dev_routes: true, token_signing_secret: "3aKWa6woYn98Gc9PgsPVW1V4d+FPpDx9"
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"
